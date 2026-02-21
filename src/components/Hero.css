@@ -1,0 +1,70 @@
+.hero-container {
+  padding: 80px 0;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(135deg, #141e30, #243b55);
+}
+
+/* Card Style */
+.card {
+  width: 400px;
+  padding: 40px;
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  color: white;
+
+  opacity: 0;
+  transform: translateY(60px) scale(0.9);
+  transition: all 0.8s ease;
+}
+
+.card.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Animated gradient border */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 20px;
+  background: linear-gradient(45deg, #ff00cc, #00ffff, #ff00cc);
+  background-size: 300% 300%;
+  animation: borderMove 4s linear infinite;
+  z-index: -1;
+}
+
+@keyframes borderMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+.card h2 {
+  margin-bottom: 15px;
+  font-size: 26px;
+}
+
+.card p {
+  margin-bottom: 25px;
+  font-size: 15px;
+  color: #ddd;
+}
+
+.card button {
+  padding: 10px 25px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(45deg, #ff00cc, #00ffff);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.card button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 255, 255, 0.4);
+}
